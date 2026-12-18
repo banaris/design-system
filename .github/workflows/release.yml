@@ -33,7 +33,7 @@ jobs:
       # publishing on a repo with no changeset — which on a package that has
       # never shipped means pushing 0.0.0 on the first merge to main.
       - id: select-mode
-        uses: changesets/action/select-mode@v2.1.2
+        uses: changesets/action/select-mode@v2.2.0
 
   version:
     if: needs.select-mode.outputs.mode == 'version'
@@ -52,7 +52,7 @@ jobs:
       # ci.yml does not run on the PR this opens — GITHUB_TOKEN authors it.
       - run: pnpm run verify
 
-      - uses: changesets/action/version@v2.1.2
+      - uses: changesets/action/version@v2.2.0
 
   pack:
     if: needs.select-mode.outputs.mode == 'publish'
@@ -75,7 +75,7 @@ jobs:
       - run: pnpm run verify
 
       - id: pack
-        uses: changesets/action/pack@v2.1.2
+        uses: changesets/action/pack@v2.2.0
         with:
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
@@ -94,7 +94,7 @@ jobs:
           persist-credentials: false
       - uses: nemolize/actions/setup@v1.5.0
 
-      - uses: changesets/action/publish@v2.1.2
+      - uses: changesets/action/publish@v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
 
