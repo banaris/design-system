@@ -202,7 +202,7 @@ Disabled state is written `data-disabled:`, never `disabled:` — Base UI switch
 
 ### Workflow security
 
-GitHub Actions are referenced by tag, and `.github/workflows/actions.lock` pins each one, transitive dependencies included, to a commit. Generate it with the `gh actions-lock` extension at the version CI installs (`gh extension install github/gh-actions-lock --pin v0.4.0`), and rerun `gh actions-lock` after adding a workflow or changing a `uses:`. CI runs `gh actions-lock --verify`, so a stale lockfile fails the `Verify` job. Renovate keeps `pinDigests` off for GitHub Actions, since the lockfile already pins them.
+GitHub Actions are referenced by tag, and `.github/workflows/actions.lock` pins each one, transitive dependencies included, to a commit. Generate it with the `gh actions-lock` extension at the version CI installs (`gh extension install github/gh-actions-lock --pin v0.4.0`), and rerun `gh actions-lock` after adding a workflow or changing a `uses:`. CI runs `gh actions-lock --verify`, so a stale lockfile fails the `Verify` job. Renovate does not pin actions the lockfile covers to SHAs, so they stay on tags.
 
 CI audits the workflows with [zizmor](https://docs.zizmor.sh/), pinned in `mise.toml`. `pnpm run lint` runs its offline audits; the online ones need a token and are left to CI. To run the full audit locally:
 
